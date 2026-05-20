@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Saisie d'appel — ACTI PLUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1F3864;
+    --navy-dark: #16284a;
+    --navy-light: #e8edf5;
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-soft: #4b5563;
+    --text-muted: #6b7280;
+    --border: #e2e2dc;
+    --border-focus: var(--navy);
+    --accent-soft: #f3f4ed;
+    --urgent: #9b2c2c;
+    --urgent-bg: #fef2f2;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+
+  header .header-text { flex: 1; }
+  header h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header .subtitle {
+    margin: 0; color: var(--text-muted); font-size: 13px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  .help-button {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--navy); padding: 8px 14px; border-radius: 3px;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; transition: all 0.15s;
+  }
+  .help-button:hover { border-color: var(--navy); background: var(--accent-soft); }
+
+  /* Bannière accueil + promesse */
+  .top-banner {
+    background: var(--navy); color: white;
+    padding: 18px 22px; border-radius: 4px;
+    margin-bottom: 20px; position: relative;
+  }
+  .top-banner h3 {
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin: 0 0 4px; opacity: 0.65;
+  }
+  .top-banner .banner-phrase {
+    font-size: 14px; line-height: 1.6;
+    margin: 4px 0 14px; font-style: italic;
+  }
+  .top-banner .banner-phrase:last-child { margin-bottom: 0; }
+  .top-banner .banner-toggle {
+    position: absolute; top: 14px; right: 16px;
+    background: transparent; border: 1px solid rgba(255,255,255,0.3);
+    color: white; padding: 4px 10px; border-radius: 3px;
+    font-size: 11px; font-family: inherit; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .top-banner.collapsed .banner-content { display: none; }
+  .top-banner.collapsed { padding-bottom: 18px; }
+
+  section.form-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 24px; margin-bottom: 16px;
+  }
+  section.form-section.urgent { background: var(--urgent-bg); border-color: var(--urgent); }
+
+  section h2 {
+    font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--navy); margin: 0 0 20px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  section.urgent h2 { color: var(--urgent); border-bottom-color: var(--urgent); }
+
+  .field { margin-bottom: 18px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+
+  label {
+    display: block; font-size: 13px; font-weight: 500;
+    color: var(--text-soft); margin-bottom: 6px;
+  }
+  label .required { color: var(--urgent); margin-left: 2px; }
+  label .hint { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+
+  input[type="text"], input[type="tel"], input[type="email"],
+  input[type="datetime-local"], select, textarea {
+    width: 100%; font-family: inherit; font-size: 15px;
+    color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 3px;
+    padding: 9px 12px; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(31, 56, 100, 0.1);
+  }
+  textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+  .autre-input {
+    margin-top: 8px;
+    border-color: var(--navy-light);
+    background: var(--accent-soft);
+  }
+  .autre-input:focus { background: var(--surface); }
+
+  .radio-group { display: flex; flex-direction: column; gap: 6px; }
+  .radio-group.inline { flex-direction: row; flex-wrap: wrap; gap: 8px 12px; }
+  .radio-option {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border: 1px solid var(--border);
+    border-radius: 3px; cursor: pointer;
+    transition: background 0.1s, border-color 0.1s; font-size: 14px;
+  }
+  .radio-option:hover { background: var(--accent-soft); }
+  .radio-option:focus-within { outline: 2px solid var(--navy); outline-offset: 1px; }
+  .radio-option input[type="radio"] { margin: 0; accent-color: var(--navy); }
+  .radio-option.selected { background: var(--navy-light); border-color: var(--navy); }
+  .radio-option.urgent-option { border-color: var(--urgent); color: var(--urgent); font-weight: 500; }
+  .radio-option.urgent-option.selected { background: var(--urgent-bg); }
+
+  /* Marquage des champs requis manquants */
+  .field-error input,
+  .field-error select,
+  .field-error textarea {
+    border-color: var(--urgent);
+    background: var(--urgent-bg);
+  }
+  .field-error > label::after {
+    content: ' — à compléter';
+    color: var(--urgent);
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .field-error .radio-group {
+    padding: 4px;
+    border: 1px solid var(--urgent);
+    border-radius: 3px;
+    background: var(--urgent-bg);
+  }
+  .preview-warning {
+    background: var(--urgent-bg);
+    border-left: 3px solid var(--urgent);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--urgent);
+    border-radius: 0 3px 3px 0;
+  }
+
+  /* Modale de restauration de brouillon */
+  .draft-modal .draft-meta {
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .draft-modal .draft-meta strong { color: var(--text); }
+
+  .conditional { display: none; }
+  .conditional.active { display: block; animation: reveal 0.2s ease-out; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Script box : phrase principale + détails dépliables */
+  .script-box {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--navy);
+    padding: 10px 14px;
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: var(--text-soft);
+    border-radius: 0 3px 3px 0;
+    line-height: 1.55;
+  }
+  .script-box .main-phrase {
+    color: var(--text);
+    font-style: italic;
+  }
+  .script-box details { margin-top: 8px; }
+  .script-box details summary {
+    cursor: pointer; color: var(--navy);
+    font-size: 12px; font-weight: 500;
+    user-select: none; list-style: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .script-box details summary::-webkit-details-marker { display: none; }
+  .script-box details summary::before {
+    content: '+';
+    display: inline-block; width: 14px; height: 14px;
+    text-align: center; font-weight: 600;
+    border: 1px solid var(--navy); border-radius: 2px;
+    font-size: 11px; line-height: 12px;
+  }
+  .script-box details[open] summary::before { content: '−'; }
+  .script-extra {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px dashed rgba(31, 56, 100, 0.25);
+    font-size: 13px; color: var(--text);
+  }
+  .script-extra .label {
+    display: block; margin: 10px 0 4px;
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text-soft); font-weight: 600;
+  }
+  .script-extra .label:first-child { margin-top: 0; }
+  .script-extra ul { margin: 4px 0 0; padding-left: 18px; }
+  .script-extra li { margin-bottom: 4px; line-height: 1.5; }
+  .script-extra em { font-style: italic; }
+
+  /* Préambule de section (encart court) */
+  .section-preamble {
+    background: var(--navy-light); border-radius: 3px;
+    padding: 12px 16px; margin: 0 0 20px;
+    font-size: 13px; font-style: italic; color: var(--text);
+    border-left: 3px solid var(--navy);
+  }
+
+  .actions {
+    display: flex; gap: 12px; justify-content: flex-end;
+    margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  @media (max-width: 600px) { .actions { flex-direction: column-reverse; } }
+
+  button {
+    font-family: inherit; font-size: 14px; font-weight: 500;
+    padding: 11px 24px; border-radius: 3px;
+    cursor: pointer; transition: all 0.15s; border: 1px solid transparent;
+  }
+  button.primary { background: var(--navy); color: white; border-color: var(--navy); }
+  button.primary:hover { background: var(--navy-dark); }
+  button.secondary {
+    background: var(--surface); color: var(--navy); border-color: var(--border);
+  }
+  button.secondary:hover { border-color: var(--navy); background: var(--accent-soft); }
+
+  /* Modale aperçu */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.5); z-index: 100;
+    align-items: flex-start; justify-content: center;
+    padding: 40px 20px; overflow-y: auto;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: 4px;
+    max-width: 720px; width: 100%; padding: 28px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  }
+  .modal h2 {
+    margin: 0 0 16px; font-size: 18px; color: var(--navy);
+    border: none; padding: 0; text-transform: none; letter-spacing: 0;
+  }
+  .modal .preview-meta {
+    background: var(--accent-soft); border-radius: 3px;
+    padding: 10px 14px; margin-bottom: 16px;
+    font-size: 13px; color: var(--text-soft);
+  }
+  .modal .preview-meta strong { color: var(--text); }
+  .modal pre {
+    background: #fafaf7; border: 1px solid var(--border);
+    border-radius: 3px; padding: 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px; line-height: 1.6;
+    white-space: pre-wrap; word-wrap: break-word;
+    max-height: 40vh; overflow-y: auto; margin: 0 0 20px;
+  }
+  .modal-actions { display: flex; gap: 12px; justify-content: flex-end; }
+
+  .closing-reminder {
+    background: var(--navy-light); border-left: 3px solid var(--navy);
+    padding: 14px 16px; border-radius: 0 3px 3px 0;
+    margin-bottom: 20px;
+  }
+  .closing-reminder h3 {
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--navy);
+    margin: 0 0 10px; font-weight: 600;
+  }
+  .closing-reminder .reformulation {
+    font-style: italic; margin-bottom: 12px;
+    font-size: 14px; line-height: 1.55; color: var(--text);
+  }
+  .closing-reminder .closing-steps { font-size: 13px; color: var(--text-soft); }
+  .closing-reminder .closing-steps p { margin: 4px 0; font-style: italic; }
+  .closing-reminder .closing-steps p::before {
+    content: '— '; color: var(--navy); font-style: normal; font-weight: 500;
+  }
+
+  /* Drawer Aide rapide */
+  .drawer-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4); z-index: 200;
+  }
+  .drawer-overlay.active { display: block; }
+  .drawer {
+    position: fixed; top: 0; right: 0; height: 100vh;
+    width: 520px; max-width: 92vw;
+    background: var(--surface); z-index: 201;
+    padding: 28px 32px; overflow-y: auto;
+    transform: translateX(100%); transition: transform 0.25s ease-out;
+    box-shadow: -8px 0 32px rgba(0,0,0,0.1);
+  }
+  .drawer.active { transform: translateX(0); }
+  .drawer h2 {
+    font-size: 18px; color: var(--navy);
+    margin: 0 0 4px; padding: 0;
+    text-transform: none; letter-spacing: 0; border: none;
+  }
+  .drawer .drawer-subtitle {
+    font-size: 13px; color: var(--text-muted);
+    margin: 0 0 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .drawer h3 {
+    font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--navy);
+    margin: 28px 0 12px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .drawer h3:first-of-type { margin-top: 0; }
+  .drawer .key-phrases { display: flex; flex-direction: column; gap: 10px; }
+  .drawer .key-phrase {
+    background: var(--accent-soft); border-left: 3px solid var(--navy);
+    padding: 10px 14px; font-size: 13px; border-radius: 0 3px 3px 0;
+  }
+  .drawer .key-phrase .moment {
+    display: block; font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-soft); margin-bottom: 4px;
+  }
+  .drawer .key-phrase .phrase { font-style: italic; line-height: 1.5; }
+  .drawer table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .drawer table th, .drawer table td {
+    text-align: left; padding: 8px 10px;
+    border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .drawer table th {
+    background: var(--accent-soft); font-weight: 600;
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text-soft);
+  }
+  .drawer .ban-cell { color: var(--urgent); font-style: italic; }
+  .drawer .principle-list { list-style: none; padding: 0; margin: 0; }
+  .drawer .principle-list li {
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+    font-size: 13px; line-height: 1.55;
+  }
+  .drawer .principle-list li:last-child { border-bottom: none; }
+  .drawer .principle-list strong {
+    color: var(--navy); display: block;
+    margin-bottom: 2px; font-size: 12px;
+  }
+  .drawer .close-drawer {
+    position: absolute; top: 22px; right: 24px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--text-soft); width: 32px; height: 32px;
+    border-radius: 3px; cursor: pointer; font-size: 18px;
+    line-height: 1; display: flex; align-items: center; justify-content: center;
+    padding: 0;
+  }
+  .drawer .close-drawer:hover { color: var(--urgent); border-color: var(--urgent); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="header-text">
+      <h1>Saisie d'appel</h1>
+      <p class="subtitle">ACTI PLUS — Centre d'appel</p>
+    </div>
+    <button type="button" class="help-button" id="openDrawerBtn">Aide rapide</button>
+  </header>
+
+  <div class="top-banner" id="topBanner">
+    <button type="button" class="banner-toggle" id="bannerToggle">Réduire</button>
+    <div class="banner-content">
+      <h3>À dire au décrochage</h3>
+      <p class="banner-phrase">« ACTI PLUS bonjour, [prénom] à votre écoute, en quoi puis-je vous aider ? »</p>
+      <h3>Si le client demande ce que fait l'entreprise</h3>
+      <p class="banner-phrase">« Nous vous accompagnons sur tous vos travaux. Nous réalisons en interne le second œuvre — peinture, plâtrerie, sols, salles de bain, cuisine, électricité, plomberie — et nous travaillons avec des partenaires de confiance pour le reste. L'idée, c'est que vous ayez un seul interlocuteur pour l'ensemble de votre projet, pour plus de tranquillité. »</p>
+    </div>
+  </div>
+
+  <form id="callForm" autocomplete="off">
+
+    <!-- SECTION 0 — Identification -->
+    <section class="form-section">
+      <h2>Identification de l'appel</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="datetime">Date et heure</label>
+          <input type="datetime-local" id="datetime" name="datetime">
+        </div>
+        <div class="field">
+          <label for="numero">Numéro appelant <span class="required">*</span></label>
+          <input type="tel" id="numero" name="numero" required>
+        </div>
+      </div>
+      <div class="field">
+        <label>Nature de l'appel <span class="required">*</span></label>
+        <div class="script-box">
+          <span class="main-phrase">Laisser le client s'exprimer 30 à 60 secondes après l'accueil, identifier mentalement la branche.</span>
+          <details>
+            <summary>Repères pour identifier la branche</summary>
+            <div class="script-extra">
+              <span class="label">Le client dit en substance…</span>
+              <ul>
+                <li><em>« Je voudrais un devis pour… » / « Je veux refaire… » / « J'ai besoin de travaux… »</em> → Particulier</li>
+                <li><em>« Je vous appelle de l'agence X… » / « Je suis [poste] chez [syndic/agence]… »</em> → Agence</li>
+                <li><em>« J'ai une fuite » / « C'est une urgence » / « Mon chauffage est en panne »</em> → Urgence</li>
+                <li><em>« Je suis client chez vous » / « Vous êtes intervenus chez moi »</em> → Client existant</li>
+                <li><em>« Bonjour je vous appelle de [société] pour vous proposer… »</em> → Démarchage</li>
+              </ul>
+              <span class="label">Phrase de transition</span>
+              <p><em>« Très bien, je vais prendre quelques éléments pour préparer au mieux le rappel de notre responsable de projet. »</em></p>
+            </div>
+          </details>
+        </div>
+        <div class="radio-group" role="radiogroup" aria-required="true" aria-label="Nature de l'appel">
+          <label class="radio-option" aria-checked="false"><input type="radio" name="nature" value="particulier" required><span>Demande de devis — particulier</span></label>
+          <label class="radio-option" aria-checked="false"><input type="radio" name="nature" value="agence" required><span>Demande de devis — agence / syndic</span></label>
+          <label class="radio-option urgent-option" aria-checked="false"><input type="radio" name="nature" value="urgence" required><span>Urgence (fuite, sinistre, panne en cours)</span></label>
+          <label class="radio-option" aria-checked="false"><input type="radio" name="nature" value="client" required><span>Client existant — chantier en cours ou terminé</span></label>
+          <label class="radio-option" aria-checked="false"><input type="radio" name="nature" value="autre" required><span>Démarchage commercial / erreur / autre</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANCHE PARTICULIER -->
+    <section class="form-section conditional" id="branch-particulier">
+      <h2>Demande particulier</h2>
+
+      <p class="section-preamble">« Pour préparer au mieux votre dossier et le rappel d'Eva ou Victor, nos responsables de projet, je vais vous poser quelques questions. Cela prendra environ trois minutes. »</p>
+
+      <div class="field">
+        <label>Identité <span class="required">*</span></label>
+        <div class="script-box">
+          <span class="main-phrase">« Pour commencer, à qui ai-je l'honneur de parler ? »</span>
+          <details>
+            <summary>Variantes et conduite à tenir</summary>
+            <div class="script-extra">
+              <span class="label">Variantes</span>
+              <ul>
+                <li><em>« Pouvez-vous me donner votre nom et votre prénom, s'il vous plaît ? »</em></li>
+                <li><em>« Comment dois-je vous appeler ? »</em></li>
+              </ul>
+              <span class="label">Conduite à tenir</span>
+              <ul>
+                <li>Réutiliser le prénom (ou Monsieur/Madame X) 2 à 3 fois dans la suite de l'appel.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <div class="field-row">
+          <div><input type="text" id="p-prenom" name="p-prenom" placeholder="Prénom"></div>
+          <div><input type="text" id="p-nom" name="p-nom" placeholder="Nom"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="p-tel">Téléphone <span class="required">*</span></label>
+        <div class="script-box">
+          <span class="main-phrase">« Je vois que vous m'appelez du [numéro affiché]. C'est bien ce numéro qui sera le bon pour vous rappeler ? »</span>
+          <details>
+            <summary>Cas particuliers</summary>
+            <div class="script-extra">
+              <span class="label">Si pas d'affichage</span>
+              <p><em>« Quel est le meilleur numéro pour vous joindre ? »</em></p>
+              <span class="label">Si le client préfère un autre numéro</span>
+              <p><em>« Très bien, je note le [numéro]. Et celui depuis lequel vous m'appelez, je le mets en numéro de secours ? »</em></p>
+            </div>
+          </details>
+        </div>
+        <input type="tel" id="p-tel" name="p-tel">
+      </div>
+
+      <div class="field">
+        <label for="p-email">Email <span class="required">*</span></label>
+        <div class="script-box">
+          <span class="main-phrase">« Je vais vous envoyer juste après notre échange un mail récapitulatif. À quelle adresse email puis-je vous l'adresser ? »</span>
+          <details>
+            <summary>Cas particuliers</summary>
+            <div class="script-extra">
+              <span class="label">Si le client n'épelle pas spontanément</span>
+              <p><em>« Pouvez-vous me l'épeler, juste pour être sûre ? »</em></p>
+              <span class="label">Si pas d'email ou refus</span>
+              <p><em>« Pas de souci, je le note comme à confirmer lors du rappel. »</em></p>
+            </div>
+          </details>
+        </div>
+        <input type="email" id="p-email" name="p-email">
+      </div>
+
+      <div class="field">
+        <label for="p-adresse">Adresse complète du bien <span class="required">*</span></label>
+        <div class="script-box">
+          <span class="main-phrase">« Quelle est l'adresse du bien concerné par les travaux ? »</span>
+          <details>
+            <summary>Cas particuliers</summary>
+            <div class="script-extra">
+              <span class="label">Si le client donne juste la ville</span>
+              <p><em>« Avez-vous le numéro et la rue également ? Cela nous permet de bien préparer la suite. »</em></p>
+              <span class="label">Si le client n'est pas chez lui ou ne sait plus</span>
+              <p><em>« Pas de souci, donnez-moi au moins le code postal et la ville, on complétera lors du rappel. »</em></p>
+            </div>
+          </details>
+        </div>
+        <input type="text" id="p-adresse" name="p-adresse" placeholder="Numéro, rue, code postal, ville">
+      </div>
+
+      <div class="field">
+        <label for="p-acces">Précisions d'accès <span class="hint">— étage, code, interphone, stationnement</span></label>
+        <div class="script-box">
+          <span class="main-phrase">« Pour préparer la visite et faciliter notre venue, pouvez-vous me préciser l'étage, le code d'entrée ou le nom à l'interphone, et s'il y a une solution de stationnement à proximité ? »</span>
+          <details>
+            <summary>Conduite à tenir</summary>
+            <div class="script-extra">
+              <ul>
+                <li>Noter exactement ce que dit le client.</li>
+                <li>Si certains éléments manquent (location, bien récemment acquis…), noter « à confirmer ».</li>
+                <li>Ne jamais relancer plusieurs fois.</li>
+              </ul>
+              <span class="label">Présupposé positif utilisé</span>
+              <p>« Pour préparer la visite » présuppose que la visite aura lieu.</p>
+            </div>
+          </details>
+        </div>
+        <textarea id="p-acces" name="p-acces" rows="2" placeholder="Ex. : 2e étage, digicode 4587B, interphone &quot;Dupont&quot;, parking visiteur cour intérieure"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="p-typebien">Type de bien</label>
+          <div class="script-box">
+            <span class="main-phrase">« S'agit-il d'une maison, d'un appartement, ou d'un autre type de bien ? »</span>
+            <details>
+              <summary>Relance si appartement</summary>
+              <div class="script-extra">
+                <p><em>« Dans un immeuble, ou plutôt dans une petite copropriété ? »</em></p>
+              </div>
+            </details>
+          </div>
+          <select id="p-typebien" name="p-typebien" data-autre="p-typebien-autre">
+            <option value="">— Sélectionner —</option>
+            <option>Maison</option>
+            <option>Appartement</option>
+            <option>Local professionnel</option>
+            <option value="Autre">Autre</option>
+          </select>
+          <input type="text" id="p-typebien-autre" class="autre-input" placeholder="Préciser le type de bien" hidden>
+        </div>
+        <div class="field">
+          <label for="p-statut">Statut du demandeur</label>
+          <div class="script-box">
+            <span class="main-phrase">« Êtes-vous propriétaire occupant, propriétaire bailleur, locataire, ou autre ? »</span>
+            <details>
+              <summary>Si situation particulière</summary>
+              <div class="script-extra">
+                <p>Si le client hésite (succession, indivision, achat en cours) :</p>
+                <p><em>« Pouvez-vous m'en dire un peu plus ? Je note la situation et nous la regarderons avec vous lors du rappel. »</em></p>
+              </div>
+            </details>
+          </div>
+          <select id="p-statut" name="p-statut" data-autre="p-statut-autre">
+            <option value="">— Sélectionner —</option>
+            <option>Propriétaire occupant</option>
+            <option>Propriétaire bailleur</option>
+            <option>Locataire</option>
+            <option value="Autre">Autre</option>
+          </select>
+          <input type="text" id="p-statut-autre" class="autre-input" placeholder="Préciser le statut" hidden>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="p-description">Description du projet <span class="hint">— mots du client, sans reformuler</span></label>
+        <div class="script-box">
+          <span class="main-phrase">« Pouvez-vous me décrire votre projet, avec vos mots ? »</span>
+          <details>
+            <summary>Variantes, relances, à éviter</summary>
+            <div class="script-extra">
+              <span class="label">Variantes</span>
+              <ul>
+                <li><em>« Que souhaitez-vous faire exactement ? »</em></li>
+                <li><em>« À quoi ressemble le projet que vous avez en tête ? »</em> (si le client utilise un registre visuel)</li>
+              </ul>
+              <span class="label">Conduite à tenir</span>
+              <ul>
+                <li>Laisser parler sans interrompre.</li>
+                <li>Onomatopées d'accusé réception : <em>« mhm », « oui », « je vois », « je note »</em>.</li>
+                <li>Transcrire <strong>verbatim</strong> — ne pas reformuler, ne pas synthétiser.</li>
+              </ul>
+              <span class="label">Si le client est très bref, relancer</span>
+              <ul>
+                <li><em>« Pouvez-vous m'en dire un peu plus ? »</em></li>
+                <li><em>« Concrètement, qu'est-ce qui vous gêne aujourd'hui ? »</em></li>
+                <li><em>« Qu'est-ce qui vous a donné envie d'engager ces travaux ? »</em></li>
+              </ul>
+              <span class="label">À ne jamais faire</span>
+              <ul>
+                <li>Reformuler en jargon technique.</li>
+                <li>Proposer des solutions, donner un avis.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+        <textarea id="p-description" name="p-description" rows="4" placeholder="Transcrire ce que dit le client, le plus fidèlement possible"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="p-delai">Délai souhaité</label>
+        <div class="script-box">
+          <span class="main-phrase">« Avez-vous une idée du moment où vous souhaiteriez que les travaux démarrent ? »</span>
+          <details>
+            <summary>Aiguillage et bascule urgence</summary>
+            <div class="script-extra">
+              <span class="label">Si le client hésite, aiguiller</span>
+              <p><em>« Plutôt très urgent, dans les prochains mois, dans l'année, ou pas de date arrêtée pour l'instant ? »</em></p>
+              <span class="label">Si le client dit « le plus vite possible » sans urgence vraie</span>
+              <p><em>« Très bien, je note que vous êtes plutôt sur les prochains mois. »</em></p>
+              <span class="label">Si le client dit « c'est urgent » avec sinistre en cours</span>
+              <p><strong>Basculer immédiatement sur la branche urgence.</strong></p>
+            </div>
+          </details>
+        </div>
+        <select id="p-delai" name="p-delai">
+          <option value="">— Sélectionner —</option>
+          <option>Très urgent</option>
+          <option>Dans 1 à 3 mois</option>
+          <option>Dans 3 à 12 mois</option>
+          <option>Pas de date arrêtée</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Budget évoqué</label>
+        <div class="script-box">
+          <span class="main-phrase">« Avez-vous un budget en tête pour ces travaux ? »</span>
+          <details>
+            <summary>Conduite à tenir Q1</summary>
+            <div class="script-extra">
+              <span class="label">Si le client donne un chiffre</span>
+              <p>Noter tel quel. Accusé réception sobre : <em>« Très bien, c'est noté. »</em></p>
+              <span class="label">Si le client refuse ou évite</span>
+              <p>Passer à la question 2 ci-dessous.</p>
+            </div>
+          </details>
+        </div>
+        <input type="text" id="p-budget1" name="p-budget1" placeholder="Montant donné (ex. : environ 12 000 €) — laisser vide si pas de réponse">
+
+        <div style="margin-top: 16px;">
+          <div class="script-box">
+            <span class="main-phrase">« Même très large, auriez-vous une fourchette, par exemple entre tant et tant ? Cela aide à préparer l'échange. »</span>
+            <details>
+              <summary>Conduite à tenir Q2</summary>
+              <div class="script-extra">
+                <span class="label">Si le client refuse à nouveau</span>
+                <p><em>« Pas de souci, je note "non communiqué". Nous pourrons en parler lors du rappel. »</em></p>
+                <p><strong>Ne jamais relancer une troisième fois.</strong></p>
+              </div>
+            </details>
+          </div>
+          <input type="text" id="p-budget2" name="p-budget2" placeholder="Fourchette (ex. : entre 5 et 10 k€) — laisser vide si refus, ne pas insister">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="p-photos">Photos transmissibles</label>
+        <div class="script-box">
+          <span class="main-phrase">« Pour qu'Eva ou Victor puisse vous donner un premier ordre d'idée dès le rappel, il nous faudrait quelques photos de la zone concernée. Vous pouvez nous les envoyer par email ou par WhatsApp, comme cela vous convient le mieux. C'est faisable de votre côté ? »</span>
+          <details>
+            <summary>Cas particuliers</summary>
+            <div class="script-extra">
+              <span class="label">Si le client refuse ou n'est pas à l'aise</span>
+              <p><em>« Pas de problème, nous en discuterons lors du rappel. »</em></p>
+              <span class="label">Si le client envoie spontanément des photos pendant l'appel</span>
+              <p><strong>Ne pas les ouvrir, ne pas les commenter.</strong> <em>« Merci, elles seront regardées attentivement. »</em></p>
+            </div>
+          </details>
+        </div>
+        <select id="p-photos" name="p-photos">
+          <option value="">— Sélectionner —</option>
+          <option>Oui par email</option>
+          <option>Oui par WhatsApp</option>
+          <option>Je peux essayer</option>
+          <option>Non</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="p-source">Source du contact</label>
+        <div class="script-box">
+          <span class="main-phrase">« Une dernière question pour notre suivi : comment avez-vous entendu parler de nous ? »</span>
+          <details>
+            <summary>Aiguillage</summary>
+            <div class="script-extra">
+              <span class="label">Si le client hésite</span>
+              <p><em>« Plutôt par une recommandation, sur Google, sur notre site, un panneau de chantier, les réseaux sociaux, ou autre chose ? »</em></p>
+              <span class="label">Si le client ne sait plus</span>
+              <p>Noter « ne sait pas », ne pas insister.</p>
+            </div>
+          </details>
+        </div>
+        <select id="p-source" name="p-source" data-autre="p-source-autre">
+          <option value="">— Sélectionner —</option>
+          <option>Recommandation</option>
+          <option>Google</option>
+          <option>Site web</option>
+          <option>Panneau chantier</option>
+          <option>Réseau social</option>
+          <option value="Autre">Autre</option>
+          <option>Ne sait pas</option>
+        </select>
+        <input type="text" id="p-source-autre" class="autre-input" placeholder="Préciser la source" hidden>
+      </div>
+
+      <div class="field">
+        <label for="p-creneau">Créneau de rappel préféré</label>
+        <div class="script-box">
+          <span class="main-phrase">« À quel moment préférez-vous être rappelé ? Plutôt en matinée, en début d'après-midi, ou en fin de journée ? »</span>
+          <details>
+            <summary>Cas particuliers</summary>
+            <div class="script-extra">
+              <span class="label">Si plage précise</span>
+              <p>Noter telle quelle (ex. : « entre 18h et 19h »).</p>
+              <span class="label">Si le client dit « n'importe quand »</span>
+              <p><em>« Très bien, je note "disponible en journée". »</em></p>
+              <span class="label">Si le client demande « quand pouvez-vous me rappeler ? »</span>
+              <p><em>« Vous serez rappelé sous 24 heures ouvrées. Si vous avez une préférence sur le moment de la journée, dites-le moi, sinon nos responsables s'organisent. »</em></p>
+            </div>
+          </details>
+        </div>
+        <input type="text" id="p-creneau" name="p-creneau" placeholder="Ex. : après-midi en semaine">
+      </div>
+    </section>
+
+    <!-- BRANCHE AGENCE -->
+    <section class="form-section conditional" id="branch-agence">
+      <h2>Demande agence / syndic</h2>
+
+      <p class="section-preamble">Tonalité : politesse, mais efficacité directe. Pas de préambule long. Pas de question budget ni source.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="a-agence">Nom de l'agence <span class="required">*</span></label>
+          <div class="script-box"><span class="main-phrase">« De quelle agence m'appelez-vous ? »</span></div>
+          <input type="text" id="a-agence" name="a-agence">
+        </div>
+        <div class="field">
+          <label for="a-interlocuteur">Interlocuteur + poste <span class="required">*</span></label>
+          <div class="script-box"><span class="main-phrase">« Et quel est votre poste au sein de l'agence ? »</span></div>
+          <input type="text" id="a-interlocuteur" name="a-interlocuteur" placeholder="Ex. : Marie Martin, gestionnaire locative">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="a-tel">Téléphone</label>
+          <input type="tel" id="a-tel" name="a-tel">
+        </div>
+        <div class="field">
+          <label for="a-email">Email</label>
+          <input type="email" id="a-email" name="a-email">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="a-reference">Référence dossier (côté agence)</label>
+        <div class="script-box">
+          <span class="main-phrase">« Avez-vous une référence dossier ou un numéro de chantier de votre côté, pour que nous puissions facilement nous y retrouver dans nos échanges ? »</span>
+        </div>
+        <input type="text" id="a-reference" name="a-reference">
+      </div>
+
+      <div class="field">
+        <label for="a-adresse">Adresse précise du bien <span class="required">*</span></label>
+        <div class="script-box">
+          <span class="main-phrase">« Quelle est l'adresse précise du bien concerné ? »</span>
+          <details>
+            <summary>Note</summary>
+            <div class="script-extra">
+              <p>Insister sur la précision — une agence connaît toujours l'adresse exacte.</p>
+            </div>
+          </details>
+        </div>
+        <input type="text" id="a-adresse" name="a-adresse" placeholder="Numéro, rue, code postal, ville">
+      </div>
+
+      <div class="field">
+        <label for="a-acces">Précisions d'accès <span class="hint">— étage, code, interphone, stationnement</span></label>
+        <textarea id="a-acces" name="a-acces" rows="2"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="a-typebien">Type de bien</label>
+          <select id="a-typebien" name="a-typebien" data-autre="a-typebien-autre">
+            <option value="">— Sélectionner —</option>
+            <option>Maison</option>
+            <option>Appartement</option>
+            <option>Local professionnel</option>
+            <option value="Autre">Autre</option>
+          </select>
+          <input type="text" id="a-typebien-autre" class="autre-input" placeholder="Préciser le type de bien" hidden>
+        </div>
+        <div class="field">
+          <label for="a-typedemande">Type de demande</label>
+          <div class="script-box">
+            <span class="main-phrase">« De quel type de demande s'agit-il : une remise en état entre deux locataires, un sinistre ou une réparation ponctuelle, une rénovation plus lourde, ou autre chose ? »</span>
+          </div>
+          <select id="a-typedemande" name="a-typedemande" data-autre="a-typedemande-autre">
+            <option value="">— Sélectionner —</option>
+            <option>Remise en état inter-locataires</option>
+            <option>Sinistre</option>
+            <option>Rénovation lourde</option>
+            <option value="Autre">Autre</option>
+          </select>
+          <input type="text" id="a-typedemande-autre" class="autre-input" placeholder="Préciser le type de demande" hidden>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="a-description">Description de la demande</label>
+        <textarea id="a-description" name="a-description" rows="3"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="a-delai">Délai souhaité</label>
+        <select id="a-delai" name="a-delai">
+          <option value="">— Sélectionner —</option>
+          <option>Très urgent</option>
+          <option>Dans 1 à 3 mois</option>
+          <option>Dans 3 à 12 mois</option>
+          <option>Pas de date arrêtée</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="a-budget">Budget évoqué</label>
+        <input type="text" id="a-budget" name="a-budget" placeholder="Optionnel">
+      </div>
+    </section>
+
+    <!-- BRANCHE URGENCE -->
+    <section class="form-section conditional urgent" id="branch-urgence">
+      <h2>Urgence — sinistre / panne</h2>
+
+      <p class="section-preamble">« Si je comprends bien, vous êtes face à une situation urgente. Permettez-moi de prendre les éléments essentiels rapidement pour qu'on puisse vous recontacter au plus vite. »</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="u-nom">Nom complet <span class="required">*</span></label>
+          <input type="text" id="u-nom" name="u-nom">
+        </div>
+        <div class="field">
+          <label for="u-tel">Téléphone <span class="required">*</span></label>
+          <div class="script-box"><span class="main-phrase">« Votre nom et le numéro où nous pouvons vous rappeler immédiatement ? »</span></div>
+          <input type="tel" id="u-tel" name="u-tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="u-adresse">Adresse du sinistre <span class="required">*</span></label>
+        <div class="script-box"><span class="main-phrase">« Quelle est l'adresse exacte du sinistre ? »</span></div>
+        <input type="text" id="u-adresse" name="u-adresse">
+      </div>
+
+      <div class="field">
+        <label for="u-acces">Précisions d'accès</label>
+        <input type="text" id="u-acces" name="u-acces" placeholder="Étage, code, interphone, stationnement">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="u-nature">Nature du sinistre <span class="required">*</span></label>
+          <div class="script-box"><span class="main-phrase">« De quoi s'agit-il : une fuite d'eau, une panne de chauffage, un problème électrique, ou autre chose ? »</span></div>
+          <select id="u-nature" name="u-nature" data-autre="u-nature-autre">
+            <option value="">— Sélectionner —</option>
+            <option>Fuite d'eau</option>
+            <option>Panne de chauffage</option>
+            <option>Problème électrique</option>
+            <option value="Autre">Autre</option>
+          </select>
+          <input type="text" id="u-nature-autre" class="autre-input" placeholder="Préciser la nature du sinistre" hidden>
+        </div>
+        <div class="field">
+          <label for="u-etat">État du sinistre</label>
+          <div class="script-box"><span class="main-phrase">« Le sinistre est-il toujours en cours, ou la situation est-elle stabilisée pour l'instant ? »</span></div>
+          <select id="u-etat" name="u-etat">
+            <option value="">— Sélectionner —</option>
+            <option>En cours (s'aggrave)</option>
+            <option>En cours (stable)</option>
+            <option>Stabilisé / colmaté provisoirement</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Niveau de criticité estimé par l'opératrice</label>
+        <div class="script-box">
+          <span class="main-phrase">À renseigner par l'opératrice elle-même, pas posée au client.</span>
+        </div>
+        <div class="radio-group inline" role="radiogroup" aria-label="Niveau de criticité">
+          <label class="radio-option urgent-option" aria-checked="false"><input type="radio" name="u-criticite" value="Critique"><span>Critique</span></label>
+          <label class="radio-option" aria-checked="false"><input type="radio" name="u-criticite" value="Sérieux"><span>Sérieux</span></label>
+          <label class="radio-option" aria-checked="false"><input type="radio" name="u-criticite" value="Modéré"><span>Modéré</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="u-description">Description (mots du client)</label>
+        <textarea id="u-description" name="u-description" rows="3"></textarea>
+      </div>
+
+      <p class="section-preamble" style="margin-top: 12px;"><strong>Clôture urgence :</strong> « Très bien Monsieur/Madame [Nom], j'ai bien noté la situation. Je transmets immédiatement à notre équipe et vous serez rappelé(e) au plus vite. Surtout, si la situation s'aggrave avant qu'on vous rappelle, n'hésitez pas à nous recontacter. Bon courage. »</p>
+    </section>
+
+    <!-- BRANCHE CLIENT EXISTANT -->
+    <section class="form-section conditional" id="branch-client">
+      <h2>Client existant</h2>
+
+      <p class="section-preamble">« Très bien, je note votre demande. Je transmets immédiatement à l'équipe qui suit votre chantier, et vous serez recontacté(e) rapidement. Pouvez-vous me confirmer votre nom et le meilleur numéro pour vous joindre ? »</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="c-nom">Nom complet <span class="required">*</span></label>
+          <input type="text" id="c-nom" name="c-nom">
+        </div>
+        <div class="field">
+          <label for="c-tel">Téléphone</label>
+          <input type="tel" id="c-tel" name="c-tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="c-objet">Objet de l'appel <span class="required">*</span></label>
+        <textarea id="c-objet" name="c-objet" rows="3" placeholder="Question SAV, retour sur chantier, demande complémentaire…"></textarea>
+      </div>
+    </section>
+
+    <!-- BRANCHE AUTRE -->
+    <section class="form-section conditional" id="branch-autre">
+      <h2>Démarchage / erreur / autre</h2>
+
+      <p class="section-preamble"><strong>Démarchage commercial :</strong> « Je vous remercie de votre appel, mais nous ne donnons pas suite aux propositions commerciales par téléphone. Je vous souhaite une bonne journée. » — Politesse ferme, raccrocher rapidement.<br><br><strong>Erreur / autre :</strong> « Je suis désolée, il s'agit peut-être d'un mauvais numéro. Pouvez-vous me redire qui vous cherchez à joindre ? »</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="o-nom">Nom / société de l'appelant</label>
+          <input type="text" id="o-nom" name="o-nom">
+        </div>
+        <div class="field">
+          <label for="o-tel">Téléphone</label>
+          <input type="tel" id="o-tel" name="o-tel">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="o-objet">Objet de l'appel <span class="required">*</span></label>
+        <textarea id="o-objet" name="o-objet" rows="3" placeholder="Brève description de l'appel"></textarea>
+      </div>
+    </section>
+
+    <!-- NOTES + ACTIONS -->
+    <section class="form-section conditional" id="section-notes">
+      <h2>Notes libres opératrice</h2>
+      <div class="field">
+        <textarea id="notes" name="notes" rows="3" placeholder="Tout élément utile mentionné par le client qui n'entre pas dans les autres champs"></textarea>
+      </div>
+    </section>
+
+    <div class="conditional" id="actions">
+      <div class="actions">
+        <button type="button" class="secondary" id="resetBtn">Réinitialiser</button>
+        <button type="button" class="primary" id="previewBtn">Aperçu et envoi</button>
+      </div>
+    </div>
+
+  </form>
+
+</div>
+
+<!-- MODALE BROUILLON -->
+<div class="modal-overlay" id="draftModal">
+  <div class="modal draft-modal">
+    <h2>Brouillon disponible</h2>
+    <div class="draft-meta">
+      <strong>Saisi le :</strong> <span id="draftSavedAt"></span><br>
+      <strong>Nature :</strong> <span id="draftNature"></span>
+    </div>
+    <p style="font-size: 14px; color: var(--text-soft); margin: 0 0 20px;">
+      Un brouillon de saisie est disponible. Voulez-vous le restaurer ou repartir de zéro ?
+    </p>
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="draftDiscard">Repartir de zéro</button>
+      <button type="button" class="primary" id="draftRestore">Restaurer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE APERÇU -->
+<div class="modal-overlay" id="previewModal">
+  <div class="modal">
+    <h2>Aperçu du mail</h2>
+    <div class="preview-warning" id="previewWarning" style="display:none;"></div>
+    <div class="closing-reminder" id="closingReminderWrapper">
+      <h3>Avant d'envoyer — Clôture orale à dire au client</h3>
+      <p class="reformulation" id="reformulationText"></p>
+      <div class="closing-steps">
+        <p id="closingStep2"></p>
+        <p id="closingStep3"></p>
+        <p>« Je vous remercie de votre appel et vous souhaite une excellente journée. »</p>
+      </div>
+    </div>
+    <div class="preview-meta">
+      <strong>À :</strong> <span id="previewTo"></span><br>
+      <strong>Objet :</strong> <span id="previewSubject"></span>
+    </div>
+    <pre id="previewBody"></pre>
+    <div class="modal-actions">
+      <button type="button" class="secondary" id="closePreview">Modifier</button>
+      <button type="button" class="primary" id="confirmSend">Ouvrir dans la messagerie</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAWER AIDE RAPIDE -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" aria-label="Aide rapide">
+  <button type="button" class="close-drawer" id="closeDrawerBtn" aria-label="Fermer">×</button>
+  <h2>Aide rapide</h2>
+  <p class="drawer-subtitle">Aide-mémoire de référence — phrases, vocabulaire et principes</p>
+
+  <h3>Les huit phrases à connaître par cœur</h3>
+  <div class="key-phrases">
+    <div class="key-phrase"><span class="moment">Accueil</span><span class="phrase">« ACTI PLUS bonjour, [prénom] à votre écoute, en quoi puis-je vous aider ? »</span></div>
+    <div class="key-phrase"><span class="moment">Promesse</span><span class="phrase">« Nous vous accompagnons sur tous vos travaux, second œuvre en interne et partenaires sur le reste, un seul interlocuteur. »</span></div>
+    <div class="key-phrase"><span class="moment">Préambule qualification</span><span class="phrase">« Pour préparer au mieux votre dossier et le rappel d'Eva ou Victor, je vais vous poser quelques questions. »</span></div>
+    <div class="key-phrase"><span class="moment">Description projet</span><span class="phrase">« Pouvez-vous me décrire votre projet, avec vos mots ? »</span></div>
+    <div class="key-phrase"><span class="moment">Budget — question 1</span><span class="phrase">« Avez-vous un budget en tête pour ces travaux ? »</span></div>
+    <div class="key-phrase"><span class="moment">Budget — repli</span><span class="phrase">« Même très large, auriez-vous une fourchette ? »</span></div>
+    <div class="key-phrase"><span class="moment">Photos</span><span class="phrase">« Pour qu'Eva ou Victor puisse vous donner un premier ordre d'idée, il nous faudrait quelques photos. C'est faisable de votre côté ? »</span></div>
+    <div class="key-phrase"><span class="moment">Clôture</span><span class="phrase">« Eva ou Victor, nos responsables de projet, vous rappellera sous 24 heures ouvrées. »</span></div>
+  </div>
+
+  <h3>Phrases de transfert (quand on ne sait pas ou ne doit pas répondre)</h3>
+  <div class="key-phrases">
+    <div class="key-phrase"><span class="phrase">« C'est exactement le genre de point qu'Eva ou Victor regardera avec vous. »</span></div>
+    <div class="key-phrase"><span class="phrase">« Je note ce point, Eva ou Victor en tiendra compte lors du rappel. »</span></div>
+    <div class="key-phrase"><span class="phrase">« Eva ou Victor pourra vous donner un premier ordre d'idée lors du rappel. »</span></div>
+    <div class="key-phrase"><span class="phrase">« Je vais me renseigner et nous reviendrons vers vous. »</span></div>
+  </div>
+
+  <h3>Vocabulaire à proscrire et son remplacement</h3>
+  <table>
+    <thead><tr><th style="width: 48%">À bannir</th><th>À remplacer par</th></tr></thead>
+    <tbody>
+      <tr><td class="ban-cell">« Je ne sais pas »</td><td>« Je vais me renseigner » / « Eva ou Victor pourra vous le préciser »</td></tr>
+      <tr><td class="ban-cell">« Faites-moi confiance »</td><td>(rien — la confiance se montre, ne se demande pas)</td></tr>
+      <tr><td class="ban-cell">« Pas de problème »</td><td>« C'est noté » / « Je m'en occupe »</td></tr>
+      <tr><td class="ban-cell">« Ne vous inquiétez pas »</td><td>« Tout est sous contrôle de notre côté »</td></tr>
+      <tr><td class="ban-cell">« C'est compliqué »</td><td>« C'est un point que nous regardons avec attention »</td></tr>
+      <tr><td class="ban-cell">« Le devis sera de X € »</td><td>« Eva ou Victor pourra vous donner un ordre de grandeur »</td></tr>
+      <tr><td class="ban-cell">Termes techniques (placo, OSB, R-value…)</td><td>Cloison, panneau de bois, isolation</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Situations spécifiques</h3>
+  <div class="key-phrases">
+    <div class="key-phrase"><span class="moment">Le client veut un prix</span><span class="phrase">« Je comprends votre demande, mais je ne suis pas en mesure de vous chiffrer quoi que ce soit. Eva ou Victor pourra vous donner un premier ordre d'idée lors du rappel, et un chiffrage précis vous sera transmis après la visite. C'est notre garantie de sérieux : ne jamais avancer un prix sans avoir vu votre bien. »</span></div>
+    <div class="key-phrase"><span class="moment">Le client demande si on intervient sur sa commune</span><span class="phrase">« Notre zone d'intervention principale est le bassin d'Aix-les-Bains. Je note votre commune et nous vous confirmerons lors du rappel si nous pouvons intervenir chez vous. »</span></div>
+    <div class="key-phrase"><span class="moment">Le client veut parler directement à Eva ou Victor</span><span class="phrase">« Eva et Victor sont en intervention pour le moment et ne peuvent pas vous répondre directement. C'est précisément pour ça que je prends les éléments avec vous : ils auront votre dossier en main quand l'un d'eux vous rappellera, sous 24 heures ouvrées. »</span></div>
+  </div>
+
+  <h3>Principes de communication</h3>
+  <ul class="principle-list">
+    <li><strong>Sourire avant de décrocher.</strong> Le sourire s'entend au téléphone. La fatigue et le stress aussi.</li>
+    <li><strong>Synchroniser le rythme.</strong> Client posé → ralentir. Client énergique → légèrement accélérer. Client âgé → articuler nettement.</li>
+    <li><strong>Reprendre les mots du client.</strong> S'il dit « ma salle de bain », ne pas dire « espace sanitaire ». On reste dans son registre.</li>
+    <li><strong>Laisser le silence.</strong> 2 à 3 secondes après une question importante. Le client complète souvent spontanément.</li>
+    <li><strong>Présupposer le positif.</strong> « Quand Eva vous rappellera » (et non « si »). « Au moment de la visite » (et non « s'il y a une visite »).</li>
+    <li><strong>Ne jamais négocier ni argumenter.</strong> Si le client conteste : « Je note votre remarque. Eva ou Victor la prendra en compte lors du rappel. »</li>
+    <li><strong>Présent de l'indicatif, pas conditionnel.</strong> « Eva vous rappelle demain » plutôt que « Eva vous rappellerait demain ».</li>
+    <li><strong>Le « vous » plutôt que le « je ».</strong> « Vous allez recevoir un mail » plutôt que « Je vais vous envoyer un mail ».</li>
+  </ul>
+
+  <h3>Trois règles d'or — ne jamais déroger</h3>
+  <ul class="principle-list">
+    <li><strong>Ne jamais chiffrer.</strong> Aucun prix, aucune fourchette, aucun ordre de grandeur.</li>
+    <li><strong>Ne jamais engager techniquement.</strong> Aucun conseil sur matériaux, finitions, normes.</li>
+    <li><strong>Ne jamais traiter d'objection.</strong> On note et on transfère.</li>
+  </ul>
+</aside>
+
+<script>
+  // ============================================
+  // CONFIG — À MODIFIER AVANT DÉPLOIEMENT
+  // ============================================
+  const DESTINATION_EMAIL = 'contact@actiplus.fr';
+  const DRAFT_KEY = 'actiplus_call_draft';
+  const BRANCHES = ['particulier', 'agence', 'urgence', 'client', 'autre'];
+
+  // Champs requis par branche (déduits des * du formulaire)
+  const REQUIRED_FIELDS = {
+    _common: ['numero'],
+    particulier: ['p-prenom', 'p-nom', 'p-tel', 'p-email', 'p-adresse'],
+    agence: ['a-agence', 'a-interlocuteur', 'a-adresse'],
+    urgence: ['u-nom', 'u-tel', 'u-adresse', 'u-nature'],
+    client: ['c-nom', 'c-objet'],
+    autre: ['o-objet'],
+  };
+
+  // ============================================
+  // STATE
+  // ============================================
+  let currentMailto = '';
+  let draftTimer = null;
+
+  // ============================================
+  // UTILS
+  // ============================================
+  function formatDateTime(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    return d.toLocaleString('fr-FR', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+  }
+
+  function val(v) { return v && v.trim() ? v : '—'; }
+
+  function combineBudget(b1, b2) {
+    const has1 = b1 && b1.trim();
+    const has2 = b2 && b2.trim();
+    if (has1 && has2) return `${b1.trim()} (fourchette : ${b2.trim()})`;
+    if (has1) return b1.trim();
+    if (has2) return `${b2.trim()} (fourchette)`;
+    return 'Non communiqué';
+  }
+
+  function extractCityFromAddress(adresse) {
+    if (!adresse) return '';
+    const m = adresse.match(/\b\d{5}\s+([^,]+?)(?:\s+cedex.*)?(?:,|$)/i);
+    if (m) return m[1].trim();
+    const parts = adresse.split(',').map(s => s.trim()).filter(Boolean);
+    return parts[parts.length - 1] || '';
+  }
+
+  // ============================================
+  // DOM HELPERS
+  // ============================================
+  function get(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+  function getRadio(name) {
+    const checked = document.querySelector(`input[name="${name}"]:checked`);
+    return checked ? checked.value : '';
+  }
+
+  function getWithAutre(selectId) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return '';
+    const value = sel.value;
+    if (value === 'Autre') {
+      const autreId = sel.getAttribute('data-autre');
+      const autre = autreId ? (document.getElementById(autreId)?.value || '').trim() : '';
+      return autre ? `Autre — ${autre}` : 'Autre (non précisé)';
+    }
+    return value;
+  }
+
+  // ============================================
+  // DRAFT (localStorage)
+  // ============================================
+  function saveDraft() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(() => {
+      try {
+        const payload = { savedAt: new Date().toISOString(), data: collectData() };
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+      } catch (e) { /* navigation privée ou stockage plein */ }
+    }, 300);
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.data) return null;
+      return parsed;
+    } catch (e) { return null; }
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+  }
+
+  function hasDraftContent(data) {
+    if (!data) return false;
+    return Object.entries(data).some(([k, v]) => k !== 'datetime' && v && String(v).trim());
+  }
+
+  function restoreDraft(data) {
+    const fieldMap = {
+      datetime: 'datetime', numero: 'numero',
+      p_prenom: 'p-prenom', p_nom: 'p-nom', p_tel: 'p-tel', p_email: 'p-email',
+      p_adresse: 'p-adresse', p_acces: 'p-acces',
+      p_description: 'p-description', p_delai: 'p-delai',
+      p_budget1: 'p-budget1', p_budget2: 'p-budget2',
+      p_photos: 'p-photos', p_creneau: 'p-creneau',
+      a_agence: 'a-agence', a_interlocuteur: 'a-interlocuteur',
+      a_tel: 'a-tel', a_email: 'a-email', a_reference: 'a-reference',
+      a_adresse: 'a-adresse', a_acces: 'a-acces',
+      a_description: 'a-description', a_delai: 'a-delai', a_budget: 'a-budget',
+      u_nom: 'u-nom', u_tel: 'u-tel', u_adresse: 'u-adresse', u_acces: 'u-acces',
+      u_etat: 'u-etat', u_description: 'u-description',
+      c_nom: 'c-nom', c_tel: 'c-tel', c_objet: 'c-objet',
+      o_nom: 'o-nom', o_tel: 'o-tel', o_objet: 'o-objet',
+      notes: 'notes',
+    };
+
+    // Champs simples
+    Object.entries(fieldMap).forEach(([key, id]) => {
+      const el = document.getElementById(id);
+      if (el && data[key] !== undefined) el.value = data[key];
+    });
+
+    // Selects avec champ "Autre" — détecte les valeurs "Autre — xxx"
+    const autreSelects = {
+      p_typebien: 'p-typebien', p_statut: 'p-statut', p_source: 'p-source',
+      a_typebien: 'a-typebien', a_typedemande: 'a-typedemande',
+      u_nature: 'u-nature',
+    };
+    Object.entries(autreSelects).forEach(([key, selId]) => {
+      const sel = document.getElementById(selId);
+      if (!sel || !data[key]) return;
+      const raw = data[key];
+      if (raw.startsWith('Autre — ') || raw === 'Autre (non précisé)') {
+        sel.value = 'Autre';
+        const autreId = sel.getAttribute('data-autre');
+        const inp = autreId ? document.getElementById(autreId) : null;
+        if (inp) {
+          inp.hidden = false;
+          inp.value = raw.startsWith('Autre — ') ? raw.slice(8) : '';
+        }
+      } else {
+        sel.value = raw;
+      }
+    });
+
+    // Radios
+    if (data.nature) {
+      const r = document.querySelector(`input[name="nature"][value="${data.nature}"]`);
+      if (r) {
+        r.checked = true;
+        handleNatureChange({ target: r });
+      }
+    }
+    if (data.u_criticite) {
+      const r = document.querySelector(`input[name="u-criticite"][value="${data.u_criticite}"]`);
+      if (r) { r.checked = true; updateRadioVisuals('u-criticite'); }
+    }
+  }
+
+  function showDraftPrompt(draft) {
+    document.getElementById('draftSavedAt').textContent = formatDateTime(draft.savedAt);
+    document.getElementById('draftNature').textContent = draft.data.nature || '—';
+    document.getElementById('draftModal').classList.add('active');
+  }
+
+  function closeDraftPrompt() {
+    document.getElementById('draftModal').classList.remove('active');
+  }
+
+  // ============================================
+  // VALIDATION
+  // ============================================
+  function validateRequired(d) {
+    const missing = [];
+    REQUIRED_FIELDS._common.forEach(id => {
+      if (!get(id)) missing.push(id);
+    });
+    if (!d.nature) missing.push('__nature__');
+    if (d.nature && REQUIRED_FIELDS[d.nature]) {
+      REQUIRED_FIELDS[d.nature].forEach(id => {
+        if (!get(id)) missing.push(id);
+      });
+    }
+    return missing;
+  }
+
+  function clearAllFieldErrors() {
+    document.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+  }
+
+  function markFieldErrors(ids) {
+    clearAllFieldErrors();
+    ids.forEach(id => {
+      if (id === '__nature__') return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const field = el.closest('.field');
+      if (field) field.classList.add('field-error');
+    });
+  }
+
+  function attachErrorClear() {
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', () => {
+        const field = el.closest('.field');
+        if (field && field.classList.contains('field-error') && el.value.trim()) {
+          field.classList.remove('field-error');
+        }
+      });
+    });
+  }
+
+  // ============================================
+  // COLLECTE DES DONNÉES
+  // ============================================
+  function collectData() {
+    return {
+      datetime: get('datetime'),
+      numero: get('numero'),
+      nature: getRadio('nature'),
+      p_prenom: get('p-prenom'), p_nom: get('p-nom'),
+      p_tel: get('p-tel'), p_email: get('p-email'),
+      p_adresse: get('p-adresse'), p_acces: get('p-acces'),
+      p_typebien: getWithAutre('p-typebien'),
+      p_statut: getWithAutre('p-statut'),
+      p_description: get('p-description'), p_delai: get('p-delai'),
+      p_budget1: get('p-budget1'), p_budget2: get('p-budget2'),
+      p_photos: get('p-photos'),
+      p_source: getWithAutre('p-source'),
+      p_creneau: get('p-creneau'),
+      a_agence: get('a-agence'), a_interlocuteur: get('a-interlocuteur'),
+      a_tel: get('a-tel'), a_email: get('a-email'),
+      a_reference: get('a-reference'), a_adresse: get('a-adresse'),
+      a_acces: get('a-acces'),
+      a_typebien: getWithAutre('a-typebien'),
+      a_typedemande: getWithAutre('a-typedemande'),
+      a_description: get('a-description'),
+      a_delai: get('a-delai'), a_budget: get('a-budget'),
+      u_nom: get('u-nom'), u_tel: get('u-tel'),
+      u_adresse: get('u-adresse'), u_acces: get('u-acces'),
+      u_nature: getWithAutre('u-nature'),
+      u_etat: get('u-etat'), u_criticite: getRadio('u-criticite'),
+      u_description: get('u-description'),
+      c_nom: get('c-nom'), c_tel: get('c-tel'), c_objet: get('c-objet'),
+      o_nom: get('o-nom'), o_tel: get('o-tel'), o_objet: get('o-objet'),
+      notes: get('notes'),
+    };
+  }
+
+  function buildSubject(d) {
+    const prefixes = {
+      particulier: '[ACTI PLUS — DEVIS PARTICULIER]',
+      agence: '[ACTI PLUS — DEVIS AGENCE]',
+      urgence: '[ACTI PLUS — URGENCE]',
+      client: '[ACTI PLUS — CLIENT EXISTANT]',
+      autre: '[ACTI PLUS — AUTRE]',
+    };
+    const prefix = prefixes[d.nature] || '[ACTI PLUS]';
+    let id = '', loc = '';
+    if (d.nature === 'particulier') {
+      id = `${d.p_nom} ${d.p_prenom}`.trim() || 'Sans nom';
+      loc = extractCityFromAddress(d.p_adresse);
+    } else if (d.nature === 'agence') {
+      id = d.a_agence || 'Agence';
+      loc = extractCityFromAddress(d.a_adresse);
+    } else if (d.nature === 'urgence') {
+      id = d.u_nom || 'Sans nom';
+      loc = extractCityFromAddress(d.u_adresse);
+    } else if (d.nature === 'client') {
+      id = d.c_nom || 'Sans nom';
+    } else if (d.nature === 'autre') {
+      id = d.o_nom || 'Appelant inconnu';
+    }
+    return loc ? `${prefix} ${id} — ${loc}` : `${prefix} ${id}`;
+  }
+
+  function buildBody(d) {
+    const lines = [];
+    lines.push('== APPEL ==');
+    lines.push(`Date : ${formatDateTime(d.datetime)}`);
+    lines.push(`Numéro appelant : ${val(d.numero)}`);
+    lines.push('');
+
+    if (d.nature === 'particulier') {
+      lines.push('== CONTACT ==');
+      lines.push(`Nom : ${val(d.p_nom)} ${val(d.p_prenom)}`);
+      lines.push(`Tél : ${val(d.p_tel)}`);
+      lines.push(`Email : ${val(d.p_email)}`);
+      lines.push('');
+      lines.push('== BIEN ==');
+      lines.push(`Adresse : ${val(d.p_adresse)}`);
+      lines.push(`Accès : ${val(d.p_acces)}`);
+      lines.push(`Type : ${val(d.p_typebien)}`);
+      lines.push(`Statut : ${val(d.p_statut)}`);
+      lines.push('');
+      lines.push('== PROJET ==');
+      lines.push('Description (verbatim client) :');
+      lines.push(d.p_description ? `"${d.p_description}"` : '—');
+      lines.push('');
+      lines.push(`Délai souhaité : ${val(d.p_delai)}`);
+      lines.push(`Budget évoqué : ${combineBudget(d.p_budget1, d.p_budget2)}`);
+      lines.push('');
+      lines.push('== ENGAGEMENT ==');
+      lines.push(`Photos transmissibles : ${val(d.p_photos)}`);
+      lines.push(`Source : ${val(d.p_source)}`);
+      lines.push(`Créneau de rappel : ${val(d.p_creneau)}`);
+    }
+
+    if (d.nature === 'agence') {
+      lines.push('== CONTACT ==');
+      lines.push(`Agence : ${val(d.a_agence)}`);
+      lines.push(`Interlocuteur : ${val(d.a_interlocuteur)}`);
+      lines.push(`Référence dossier : ${val(d.a_reference)}`);
+      lines.push(`Tél : ${val(d.a_tel)}`);
+      lines.push(`Email : ${val(d.a_email)}`);
+      lines.push('');
+      lines.push('== BIEN ==');
+      lines.push(`Adresse : ${val(d.a_adresse)}`);
+      lines.push(`Accès : ${val(d.a_acces)}`);
+      lines.push(`Type : ${val(d.a_typebien)}`);
+      lines.push('');
+      lines.push('== PROJET ==');
+      lines.push(`Type de demande : ${val(d.a_typedemande)}`);
+      lines.push('Description :');
+      lines.push(d.a_description ? `"${d.a_description}"` : '—');
+      lines.push('');
+      lines.push(`Délai souhaité : ${val(d.a_delai)}`);
+      lines.push(`Budget évoqué : ${d.a_budget || 'Non communiqué'}`);
+    }
+
+    if (d.nature === 'urgence') {
+      lines.push('== CONTACT ==');
+      lines.push(`Nom : ${val(d.u_nom)}`);
+      lines.push(`Tél : ${val(d.u_tel)}`);
+      lines.push('');
+      lines.push('== SINISTRE ==');
+      lines.push(`Adresse : ${val(d.u_adresse)}`);
+      lines.push(`Accès : ${val(d.u_acces)}`);
+      lines.push(`Nature : ${val(d.u_nature)}`);
+      lines.push(`État : ${val(d.u_etat)}`);
+      lines.push(`Criticité estimée : ${val(d.u_criticite)}`);
+      lines.push('');
+      lines.push('Description (mots du client) :');
+      lines.push(d.u_description ? `"${d.u_description}"` : '—');
+    }
+
+    if (d.nature === 'client') {
+      lines.push('== CONTACT ==');
+      lines.push(`Nom : ${val(d.c_nom)}`);
+      lines.push(`Tél : ${val(d.c_tel)}`);
+      lines.push('');
+      lines.push('== OBJET ==');
+      lines.push(d.c_objet || '—');
+    }
+
+    if (d.nature === 'autre') {
+      lines.push('== CONTACT ==');
+      lines.push(`Nom / société : ${val(d.o_nom)}`);
+      lines.push(`Tél : ${val(d.o_tel)}`);
+      lines.push('');
+      lines.push('== OBJET ==');
+      lines.push(d.o_objet || '—');
+    }
+
+    if (d.notes) {
+      lines.push('');
+      lines.push('== NOTES LIBRES OPÉRATRICE ==');
+      lines.push(d.notes);
+    }
+    return lines.join('\n');
+  }
+
+  // ============================================
+  // GÉNÉRATION DU SCRIPT DE CLÔTURE
+  // ============================================
+  function generateClosingScript(d) {
+    if (d.nature !== 'particulier' && d.nature !== 'agence') {
+      return null; // Pas de clôture standard pour urgence/client/autre
+    }
+
+    let nom = '', projet = '', bien = '', ville = '', delai = '';
+    let photos = '', creneau = '';
+
+    if (d.nature === 'particulier') {
+      nom = d.p_nom || '';
+      projet = d.p_description ? (d.p_description.length > 90 ? d.p_description.slice(0, 87) + '…' : d.p_description) : '[reformulation courte]';
+      bien = d.p_typebien ? d.p_typebien.toLowerCase() : 'bien';
+      ville = extractCityFromAddress(d.p_adresse) || '[ville]';
+      delai = d.p_delai ? d.p_delai.toLowerCase() : '[délai]';
+      photos = d.p_photos && d.p_photos !== 'Non' ? ' et les coordonnées pour nous envoyer les photos' : '';
+      creneau = d.p_creneau ? `, plutôt en ${d.p_creneau.toLowerCase()},` : '';
+    } else {
+      nom = d.a_interlocuteur || d.a_agence || '';
+      projet = d.a_description || d.a_typedemande || '[reformulation]';
+      bien = d.a_typebien ? d.a_typebien.toLowerCase() : 'bien';
+      ville = extractCityFromAddress(d.a_adresse) || '[ville]';
+      delai = d.a_delai ? d.a_delai.toLowerCase() : '[délai]';
+    }
+
+    const reformulation = `« Très bien ${nom ? 'Monsieur/Madame ' + nom : ''}, si je résume : vous souhaitez ${projet}, sur votre ${bien} situé à ${ville}, idéalement ${delai}. C'est bien cela ? »`;
+    const step2 = `« Je vais vous envoyer dans la foulée un email récapitulatif avec les éléments à transmettre${photos}. »`;
+    const step3 = `« Eva ou Victor, nos responsables de projet, vous rappellera sous 24 heures ouvrées${creneau} pour comprendre votre projet plus en détail et vous donner un premier ordre d'idée. »`;
+
+    return { reformulation, step2, step3 };
+  }
+
+  // ============================================
+  // UI HANDLERS
+  // ============================================
+  function updateRadioVisuals(name) {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+      const option = input.closest('.radio-option');
+      if (option) {
+        option.classList.toggle('selected', input.checked);
+        option.setAttribute('aria-checked', input.checked ? 'true' : 'false');
+      }
+    });
+  }
+
+  function handleNatureChange(e) {
+    const value = e.target.value;
+    BRANCHES.forEach(b => {
+      document.getElementById(`branch-${b}`).classList.toggle('active', b === value);
+    });
+    document.getElementById('section-notes').classList.add('active');
+    document.getElementById('actions').classList.add('active');
+    updateRadioVisuals('nature');
+  }
+
+  function setupAutreFields() {
+    document.querySelectorAll('select[data-autre]').forEach(sel => {
+      const targetId = sel.getAttribute('data-autre');
+      const inp = document.getElementById(targetId);
+      if (!inp) return;
+      sel.addEventListener('change', () => {
+        const isAutre = sel.value === 'Autre';
+        inp.hidden = !isAutre;
+        if (isAutre) inp.focus();
+        else inp.value = '';
+      });
+    });
+  }
+
+  function toggleBanner() {
+    const banner = document.getElementById('topBanner');
+    const isCollapsed = banner.classList.toggle('collapsed');
+    document.getElementById('bannerToggle').textContent = isCollapsed ? 'Afficher' : 'Réduire';
+  }
+
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('active');
+    document.getElementById('drawerOverlay').classList.add('active');
+  }
+
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('active');
+    document.getElementById('drawerOverlay').classList.remove('active');
+  }
+
+  // ============================================
+  // APERÇU & ENVOI
+  // ============================================
+  function openPreview() {
+    const d = collectData();
+    const missing = validateRequired(d);
+    markFieldErrors(missing);
+
+    if (!d.nature) {
+      alert("Veuillez sélectionner la nature de l'appel.");
+      return;
+    }
+
+    const subject = buildSubject(d);
+    const body = buildBody(d);
+
+    document.getElementById('previewTo').textContent = DESTINATION_EMAIL;
+    document.getElementById('previewSubject').textContent = subject;
+    document.getElementById('previewBody').textContent = body;
+
+    const warning = document.getElementById('previewWarning');
+    if (missing.length > 0) {
+      const n = missing.length;
+      warning.textContent = `⚠ ${n} champ${n > 1 ? 's' : ''} requis manquant${n > 1 ? 's' : ''}. Vous pouvez compléter avant l'envoi ou continuer.`;
+      warning.style.display = 'block';
+    } else {
+      warning.style.display = 'none';
+    }
+
+    const closing = generateClosingScript(d);
+    const reminderWrapper = document.getElementById('closingReminderWrapper');
+    if (closing) {
+      reminderWrapper.style.display = 'block';
+      document.getElementById('reformulationText').textContent = closing.reformulation;
+      document.getElementById('closingStep2').textContent = closing.step2;
+      document.getElementById('closingStep3').textContent = closing.step3;
+    } else {
+      reminderWrapper.style.display = 'none';
+    }
+
+    currentMailto = `mailto:${DESTINATION_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById('previewModal').classList.add('active');
+  }
+
+  function closePreview() {
+    document.getElementById('previewModal').classList.remove('active');
+  }
+
+  function sendMailto() {
+    if (currentMailto) {
+      clearDraft();
+      window.location.href = currentMailto;
+      closePreview();
+    }
+  }
+
+  function resetState() {
+    const now = new Date();
+    const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+      .toISOString().slice(0, 16);
+    const dt = document.getElementById('datetime');
+    if (dt) dt.value = localISO;
+  }
+
+  function resetForm() {
+    if (!confirm('Effacer toutes les données saisies ?')) return;
+    document.getElementById('callForm').reset();
+    document.querySelectorAll('.conditional').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.radio-option.selected').forEach(el => {
+      el.classList.remove('selected');
+      el.setAttribute('aria-checked', 'false');
+    });
+    document.querySelectorAll('.autre-input').forEach(inp => { inp.hidden = true; inp.value = ''; });
+    document.querySelectorAll('.script-box details[open]').forEach(d => d.removeAttribute('open'));
+    clearAllFieldErrors();
+    clearDraft();
+    resetState();
+  }
+
+  // ============================================
+  // INIT
+  // ============================================
+  function init() {
+    resetState();
+
+    document.querySelectorAll('input[name="nature"]').forEach(radio => {
+      radio.addEventListener('change', handleNatureChange);
+    });
+
+    document.querySelectorAll('.radio-option').forEach(opt => {
+      const input = opt.querySelector('input[type="radio"]');
+      if (!input) return;
+      input.addEventListener('change', () => updateRadioVisuals(input.name));
+    });
+
+    setupAutreFields();
+    attachErrorClear();
+
+    document.getElementById('bannerToggle').addEventListener('click', toggleBanner);
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('drawerOverlay').addEventListener('click', closeDrawer);
+
+    document.getElementById('previewBtn').addEventListener('click', openPreview);
+    document.getElementById('resetBtn').addEventListener('click', resetForm);
+    document.getElementById('closePreview').addEventListener('click', closePreview);
+    document.getElementById('confirmSend').addEventListener('click', sendMailto);
+    document.getElementById('previewModal').addEventListener('click', (e) => {
+      if (e.target.id === 'previewModal') closePreview();
+    });
+
+    // Modale brouillon
+    document.getElementById('draftRestore').addEventListener('click', () => {
+      const draft = loadDraft();
+      if (draft) restoreDraft(draft.data);
+      closeDraftPrompt();
+    });
+    document.getElementById('draftDiscard').addEventListener('click', () => {
+      clearDraft();
+      closeDraftPrompt();
+    });
+
+    // Sauvegarde brouillon debouncée
+    const form = document.getElementById('callForm');
+    form.addEventListener('input', saveDraft);
+    form.addEventListener('change', saveDraft);
+
+    // Échap ferme drawer/modales
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closePreview();
+        closeDraftPrompt();
+      }
+    });
+
+    // Proposer la restauration si brouillon existant
+    const draft = loadDraft();
+    if (draft && hasDraftContent(draft.data)) {
+      showDraftPrompt(draft);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
